@@ -1,0 +1,80 @@
+---
+// Article page (FR-019..022): four-part reading guide, all sources in new tabs, AI + reviewer label, CTAs.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORY_LABEL, getContent } from '../../lib/content';
+import { renderMarkdown } from '../../lib/markdown';
+
+export async function getStaticPaths() {
+  const { articles } = await getContent();
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { slug: a.slug } }));
+}
+
+const { slug } = Astro.props as { slug: string };
+const { articles } = await getContent();
+const a = articles.find((x) => x.slug === slug)!;
+const fmt = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', year: 'numeric', month: 'long', day: 'numeric' });
+const sections = [
+  { id: 'background', title: '背景', md: a.backgroundMd },
+  { id: 'summary', title: '重點摘要', md: a.summaryMd },
+  { id: 'analysis', title: '分析', md: a.analysisMd },
+  { id: 'conclusion', title: '結論與對求職者的意涵', md: a.conclusionMd },
+];
+---
+<BaseLayout title={a.title} pageKind="article" refSlug={a.slug} nav="insights" description={a.summaryMd.slice(0, 120)}>
+  <article class="prose" data-article={a.slug} data-category={a.category}>
+    <p><a href={`/insights/category/${a.category}`}>{CATEGORY_LABEL[a.category]}</a></p>
+    <h1>{a.title}</h1>
+    <p class="small muted">
+      <time datetime={a.publishedAt}>{fmt.format(new Date(a.publishedAt))}</time>・作者 {a.authorName}
+    </p>
+    {a.aiAssisted && <p><span class="ai-label" data-testid="ai-label">AI 協作撰寫、經 {a.reviewerName} 審閱</span></p>}
+
+    {sections.map((s) => (
+      <section aria-labelledby={s.id}>
+        <h2 id={s.id}>{s.title}</h2>
+        <Fragment set:html={renderMarkdown(s.md)} />
+      </section>
+    ))}
+
+    <section class="sources" data-testid="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">資料來源</h2>
+      <ol>
+        {a.sources.map((s) => (
+          <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="card cta" aria-labelledby="next-step">
+      <h2 id="next-step">下一步</h2>
+      <p>想知道這些趨勢和你的職涯有什麼關係？</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/assessment" data-cta="assessment">開始適性評估</a>
+        <a class="btn btn-secondary" href="/consultants" data-cta="directory">找產業顧問聊聊</a>
+      </div>
+    </section>
+  </article>
+  <script>
+    import { track } from '../../lib/analytics';
+    const el = document.querySelector<HTMLElement>('[data-article]');
+    if (el) {
+      const article = el.dataset.article!;
+      track({ type: 'article_view', props: { article, category: el.dataset.category } });
+      let read = false;
+      addEventListener(
+        'scroll',
+        () => {
+          const r = el.getBoundingClientRect();
+          if (!read && r.height > 0 && (innerHeight - r.top) / r.height >= 0.75) {
+            read = true;
+            track({ type: 'article_read', props: { article } });
+          }
+        },
+        { passive: true },
+      );
+      el.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((link) =>
+        link.addEventListener('click', () => track({ type: 'cta_click', props: { article, target: link.dataset.cta } })),
+      );
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,7 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import AdminApp from '../../components/admin/AdminApp';
+---
+<AdminLayout title="職能資料庫">
+  <AdminApp client:only="preact" section="competency" />
+</AdminLayout>

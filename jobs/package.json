@@ -1,0 +1,21 @@
+{
+  "name": "@hunterwebs/jobs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "sync:sheet": "tsx sheet-sync/src/cli.ts",
+    "nightly": "tsx nightly/src/cli.ts",
+    "backup": "tsx backup/src/cli.ts",
+    "ai:drafts": "tsx ai-drafts/src/cli.ts",
+    "ai:competency": "tsx competency-suggest/src/cli.ts",
+    "import": "tsx importers/src/cli.ts",
+    "deploy:cron": "wrangler deploy -c wrangler.jsonc"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.128.0",
+    "@hunterwebs/core": "*",
+    "@supabase/supabase-js": "^2.117.2"
+  }
+}

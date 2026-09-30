@@ -1,0 +1,7 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import AdminApp from '../../components/admin/AdminApp';
+---
+<AdminLayout title="儀表板">
+  <AdminApp client:only="preact" section="dashboard" />
+</AdminLayout>

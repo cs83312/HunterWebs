@@ -1,0 +1,25 @@
+{
+  "_note": "SC-004 acceptance scenarios. expectedBest values are PROVISIONAL (derived from the test roster) until the owner supplies the official answers; replace them and set provisional=false.",
+  "scenarios": [
+    { "id": "S01", "input": { "specialties": ["semi.advanced-process"], "region": "HSZ", "years": 10, "level": "senior" }, "expectedBest": "amy-lin", "provisional": true },
+    { "id": "S02", "input": { "specialties": ["semi.advanced-process"], "region": "TPE", "years": 18, "level": "executive" }, "expectedBest": "amy-lin", "provisional": true },
+    { "id": "S03", "input": { "specialties": ["semi.packaging"], "region": "KHH", "years": 5, "level": "mid" }, "expectedBest": "david-huang", "provisional": true },
+    { "id": "S04", "input": { "specialties": ["semi.packaging"], "region": "TNN", "years": 9, "level": "senior" }, "expectedBest": "david-huang", "provisional": true },
+    { "id": "S05", "input": { "specialties": ["finance.banking"], "region": "TPE", "years": 4, "level": "mid" }, "expectedBest": "ben-chen", "provisional": true },
+    { "id": "S06", "input": { "specialties": ["finance.banking"], "region": "TPE", "years": 12, "level": "senior" }, "expectedBest": "ben-chen", "provisional": true },
+    { "id": "S07", "input": { "specialties": ["management.executive"], "region": "TPE", "years": 20, "level": "executive" }, "expectedBest": "cathy-wu", "provisional": true },
+    { "id": "S08", "input": { "specialties": ["management.executive"], "region": "TXG", "years": 16, "level": "executive" }, "expectedBest": "cathy-wu", "provisional": true },
+    { "id": "S09", "input": { "specialties": ["tech.software"], "region": "TPE", "years": 1, "level": "junior" }, "expectedBest": "eva-lee", "provisional": true },
+    { "id": "S10", "input": { "specialties": ["tech.software"], "region": "HSZ", "years": 6, "level": "mid" }, "expectedBest": "eva-lee", "provisional": true },
+    { "id": "S11", "input": { "specialties": ["semi"], "region": "HSZ", "years": 10, "level": "senior" }, "expectedBest": "amy-lin", "provisional": true },
+    { "id": "S12", "input": { "specialties": ["semi"], "region": "KHH", "years": 10, "level": "senior" }, "expectedBest": "david-huang", "provisional": true },
+    { "id": "S13", "input": { "specialties": ["finance"], "region": "TPE", "years": 10, "level": "senior" }, "expectedBest": "ben-chen", "provisional": true },
+    { "id": "S14", "input": { "specialties": ["management"], "region": "TXG", "years": 20, "level": "executive" }, "expectedBest": "cathy-wu", "provisional": true },
+    { "id": "S15", "input": { "specialties": ["tech"], "region": "HSZ", "years": 2, "level": "junior" }, "expectedBest": "eva-lee", "provisional": true },
+    { "id": "S16", "input": { "specialties": ["finance"], "region": "KHH", "years": 20, "level": "executive" }, "expectedBest": "company", "provisional": true },
+    { "id": "S17", "input": { "specialties": ["tech.software"], "region": "KHH", "years": 20, "level": "executive" }, "expectedBest": "eva-lee", "provisional": true },
+    { "id": "S18", "input": { "specialties": ["management"], "region": "NWT", "years": 5, "level": "mid" }, "expectedBest": "company", "provisional": true },
+    { "id": "S19", "input": { "specialties": ["semi.advanced-process"], "region": "KHH", "years": 5, "level": "mid" }, "expectedBest": "amy-lin", "provisional": true },
+    { "id": "S20", "input": { "specialties": ["tech.software"], "region": "TPE", "years": 18, "level": "executive" }, "expectedBest": "eva-lee", "provisional": true }
+  ]
+}

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AssessmentForm from '../../components/AssessmentForm';
+import { getContent } from '../../lib/content';
+
+const content = await getContent();
+const set = content.assessmentSet;
+---
+<BaseLayout title="適性評估" pageKind="assessment" nav="assessment"
+  description="回答 4 題關於專業領域、年資、地區與職涯方向的問題，立即看到職涯定位與推薦顧問。">
+  <h1>適性評估</h1>
+  <p class="muted">約 3 分鐘。送出後立即看到你的職涯定位，以及最適合陪你找工作的顧問。</p>
+  {set ? (
+    <AssessmentForm
+      client:load
+      setId={set.id}
+      setVersion={set.version}
+      questions={set.questions}
+      specialties={content.catalog.specialties}
+      regions={content.catalog.regions}
+      consentVersion={content.catalog.settings.consentVersion}
+      consentText={content.catalog.settings.consentText}
+    />
+  ) : (
+    <p class="notice notice-warn">問卷正在更新中，請稍後再來，或直接<a href="/consultants">瀏覽顧問團隊</a>。</p>
+  )}
+</BaseLayout>

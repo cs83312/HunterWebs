@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AptitudeTest from '../../components/AptitudeTest';
+import { company, getContent } from '../../lib/content';
+
+const content = await getContent();
+const set = content.aptitudeSet;
+---
+<BaseLayout title="職能與性向測驗" pageKind="aptitude" nav="aptitude"
+  description="12 題了解你的工作風格、優勢特質與適合的職務類型。結果完全匿名。">
+  <h1>職能與性向測驗</h1>
+  <p class="muted">共 {set?.questions.length ?? 0} 題，依直覺作答即可。中途離開，下次在同一台裝置可以接著作答。結果完全匿名，不會記錄你是誰。</p>
+  {set ? (
+    <AptitudeTest
+      client:load
+      setId={set.id}
+      setVersion={set.version}
+      questions={set.questions}
+      dimensions={set.dimensions ?? []}
+      company={company(content)}
+    />
+  ) : (
+    <p class="notice notice-warn">測驗正在更新中，請稍後再來。</p>
+  )}
+</BaseLayout>

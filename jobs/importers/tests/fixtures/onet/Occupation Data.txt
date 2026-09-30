@@ -1,0 +1,3 @@
+O*NET-SOC Code	Title	Description
+17-2072.00	Electronics Engineers, Except Computer	Research, design, develop, or test electronic components.
+15-2051.00	Data Scientists	Develop and implement methods to transform raw data.

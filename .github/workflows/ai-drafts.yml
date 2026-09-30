@@ -1,0 +1,37 @@
+# AI-assisted article drafts (research R10, FR-021). Drafts are saved as status=draft, ai_assisted=true and
+# must be reviewed by a person before publishing. Does nothing unless the repository variable AI_ENABLED is
+# "true" — the owner's written consent to usage-billed Claude API calls (constitution I).
+name: ai-drafts
+
+on:
+  schedule:
+    - cron: '0 1 * * 1' # Monday 09:00 Asia/Taipei
+  workflow_dispatch:
+    inputs:
+      topics:
+        description: 'JSON array of {title, category, sourceUrls}; empty = repository variable AI_DRAFT_TOPICS'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  drafts:
+    if: vars.AI_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx jobs/ai-drafts/src/cli.ts
+        env:
+          AI_ENABLED: ${{ vars.AI_ENABLED }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_DRAFT_TOPICS: ${{ github.event.inputs.topics || vars.AI_DRAFT_TOPICS }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}

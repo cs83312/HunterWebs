@@ -1,0 +1,12 @@
+// Website + /api/* Worker (research R3). Non-secret settings live here; secrets are set with
+// `wrangler secret put SUPABASE_SERVICE_ROLE_KEY` (and GOOGLE_SA_EMAIL, GOOGLE_SA_KEY, BUILD_HOOK_URL, EXPORT_SHEET_ID).
+// Local preview reads them from apps/web/.dev.vars (gitignored; copy from .env.test).
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "hunterwebs-web",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "PUBLIC_SUPABASE_URL": "https://YOUR-PROJECT.supabase.co"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "hunterwebs",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/web",
+    "packages/core",
+    "jobs"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "test:db": "supabase test db",
+    "test:e2e": "npm run test:e2e -w apps/web",
+    "lhci": "npm run lhci -w apps/web",
+    "typecheck": "tsc -p tsconfig.base.json --noEmit",
+    "test:build-output": "vitest run --root scripts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "@vitest/coverage-v8": "^5.0.2",
+    "supabase": "^2.118.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.2"
+  }
+}
