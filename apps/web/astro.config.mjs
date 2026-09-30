@@ -48,7 +48,9 @@ export default defineConfig({
     imageService: 'passthrough',
   }),
   integrations: [preact(), stripLocalSecrets()],
-  server: { port: 4321 },
+  // allowedHosts: ngrok tunnels to dev / preview. A leading dot matches every subdomain, so a new ngrok
+  // URL works without editing this again.
+  server: { port: 4321, allowedHosts: ['.ngrok-free.app'] },
   vite: {
     build: { minify: true },
     plugins: [scrubKeyNamesInComments()],
