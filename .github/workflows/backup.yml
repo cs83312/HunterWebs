@@ -1,0 +1,30 @@
+# Daily backup to Google Drive (research R9). Exports public + analytics tables, keeps 30 copies.
+# The private schema (contact details) is never exported (constitution II).
+name: backup
+
+on:
+  schedule:
+    - cron: '30 18 * * *' # 02:30 Asia/Taipei
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx jobs/backup/src/cli.ts
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          GOOGLE_SA_EMAIL: ${{ secrets.GOOGLE_SA_EMAIL }}
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+          BACKUP_FOLDER_ID: ${{ secrets.BACKUP_FOLDER_ID }}

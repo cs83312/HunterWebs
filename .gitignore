@@ -1,0 +1,32 @@
+# Dependencies & build output
+node_modules/
+dist/
+build/
+.astro/
+coverage/
+*.log
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!.env.test.example
+
+# Test artifacts
+playwright-report/
+test-results/
+.lighthouseci/
+supabase/.branches/
+supabase/.temp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Cloudflare local secrets
+.dev.vars*
+.wrangler/

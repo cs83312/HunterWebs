@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { getContent } from '../../lib/content';
+
+const { articles } = await getContent();
+---
+<BaseLayout title="產業觀點" pageKind="article_list" nav="insights"
+  description="科技、金融與管理層的產業導讀：背景、重點、分析，以及對求職者的意涵。">
+  <h1>產業觀點</h1>
+  <p class="muted">每篇文章都附上完整資料來源；AI 協作的文章一律經顧問或編輯審閱後才發布。</p>
+  <ArticleList articles={articles} current="all" />
+</BaseLayout>

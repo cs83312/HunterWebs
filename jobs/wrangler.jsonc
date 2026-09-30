@@ -1,0 +1,14 @@
+// Cloudflare Cron Worker for sheet-sync (every 2 minutes) and the nightly job (03:00 Asia/Taipei).
+// Secrets are set with `wrangler secret put`: SUPABASE_SECRET_KEY, GOOGLE_SA_EMAIL, GOOGLE_SA_KEY, BUILD_HOOK_URL.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "hunterwebs-jobs",
+  "main": "cron/worker.ts",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "triggers": { "crons": ["*/2 * * * *", "0 19 * * *"] },
+  "vars": {
+    "SUPABASE_URL": "https://YOUR-PROJECT.supabase.co",
+    "CONSULTANT_SHEET_ID": "YOUR-CONSULTANT-SHEET-ID"
+  }
+}

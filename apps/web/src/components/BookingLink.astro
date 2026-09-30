@@ -1,0 +1,36 @@
+---
+// "預約服務" link with a build-time QR panel for desktops (FR-005, FR-006, research R12).
+import { qrSvg, type Booking } from '../lib/booking';
+
+interface Props {
+  booking: Booking;
+  /** Consultant slug, or "company" for the company LINE. */
+  consultant: string;
+  from: 'card' | 'profile' | 'report' | 'aptitude' | 'article' | 'empty_filter' | 'panic_kit';
+  label?: string;
+  id: string;
+}
+
+const { booking, consultant, from, label = '預約服務', id } = Astro.props;
+const qrId = `qr-${id}`;
+const svg = qrSvg(booking.href);
+---
+<div class="booking">
+  <a
+    class="btn btn-line"
+    href={booking.href}
+    target="_blank"
+    rel="noopener"
+    data-booking
+    data-consultant={booking.target === 'company' ? 'company' : consultant}
+    data-from={from}
+    data-line-id={booking.lineId}
+    aria-controls={qrId}
+    aria-expanded="false"
+  >{label}</a>
+  <div class="line-qr" id={qrId} data-testid="line-qr" hidden>
+    <Fragment set:html={svg} />
+    <p class="small">{booking.lineId ? `用手機 LINE 掃描，或搜尋 ID：${booking.lineId}` : '用手機 LINE 掃描加入好友'}</p>
+    <p class="small"><a href={booking.href} target="_blank" rel="noopener">在電腦上開啟 LINE</a></p>
+  </div>
+</div>

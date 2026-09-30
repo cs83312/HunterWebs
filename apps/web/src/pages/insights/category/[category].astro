@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleList from '../../../components/ArticleList.astro';
+import { CATEGORY_LABEL, getContent, type ArticleContent } from '../../../lib/content';
+
+export function getStaticPaths() {
+  return (Object.keys(CATEGORY_LABEL) as ArticleContent['category'][]).map((category) => ({ params: { category } }));
+}
+
+const category = Astro.params.category as ArticleContent['category'];
+const { articles } = await getContent();
+const list = articles.filter((a) => a.category === category);
+---
+<BaseLayout title={`${CATEGORY_LABEL[category]}｜產業觀點`} pageKind="article_list" nav="insights">
+  <h1>產業觀點：{CATEGORY_LABEL[category]}</h1>
+  <ArticleList articles={list} current={category} />
+</BaseLayout>

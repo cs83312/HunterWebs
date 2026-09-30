@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ConsultantDirectory, { type DirectoryConsultant } from '../../components/ConsultantDirectory';
+import { qrSvg, resolveBooking } from '../../lib/booking';
+import { company, consultantPhoto, getContent } from '../../lib/content';
+
+const content = await getContent();
+const { catalog } = content;
+const consultants: DirectoryConsultant[] = catalog.consultants
+  .filter((c) => c.status === 'active')
+  .map((c) => {
+    const booking = resolveBooking(c, company(content));
+    return {
+      slug: c.slug,
+      name: c.name,
+      photoUrl: consultantPhoto(content, c),
+      bio: c.bio,
+      serviceHours: c.serviceHours,
+      specialties: c.specialties,
+      regions: c.regions,
+      status: c.status,
+      sortOrder: c.sortOrder,
+      booking,
+      qrSvg: qrSvg(booking.href, 3),
+    };
+  });
+---
+<BaseLayout title="顧問團隊" pageKind="directory" nav="consultants"
+  description="依服務地區與專業領域找到適合你的獵頭顧問，直接在 LINE 預約諮詢。">
+  <h1>顧問團隊</h1>
+  <p class="muted">選擇服務地區或專業領域，找到最懂你的顧問。不確定從哪開始？<a href="/assessment">先做適性評估</a>。</p>
+  <ConsultantDirectory
+    client:load
+    consultants={consultants}
+    specialties={catalog.specialties}
+    regions={catalog.regions}
+    tree={catalog.tree}
+    company={company(content)}
+  />
+</BaseLayout>

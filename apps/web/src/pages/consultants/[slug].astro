@@ -1,0 +1,73 @@
+---
+// Shareable consultant page (FR-004). Paused consultants keep their URL but point to the company LINE.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookingLink from '../../components/BookingLink.astro';
+import { resolveBooking } from '../../lib/booking';
+import { company, consultantPhoto, getContent } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const content = await getContent();
+  const active = content.catalog.consultants.map((c) => ({ params: { slug: c.slug }, props: { slug: c.slug, paused: c.status !== 'active' } }));
+  const paused = content.paused
+    .filter((p) => !content.catalog.consultants.some((c) => c.slug === p.slug))
+    .map((p) => ({ params: { slug: p.slug }, props: { slug: p.slug, paused: true } }));
+  return [...active, ...paused];
+}
+
+const { slug, paused } = Astro.props as { slug: string; paused: boolean };
+const content = await getContent();
+const { catalog } = content;
+const c = catalog.consultants.find((x) => x.slug === slug && x.status === 'active') ?? null;
+const pausedName = content.paused.find((p) => p.slug === slug)?.name ?? '';
+const booking = resolveBooking(c, company(content));
+const photo = c ? consultantPhoto(content, c) : null;
+const specialtyNames = (c?.specialties ?? []).map((code) => {
+  const node = catalog.tree[code];
+  const parent = node?.parent ? catalog.tree[node.parent] : null;
+  return parent ? `${parent.name}・${node.name}` : (node?.name ?? code);
+});
+const regionNames = (c?.regions ?? []).map((r) => catalog.regionNames[r] ?? r);
+const name = c?.name ?? pausedName;
+---
+<BaseLayout
+  title={name}
+  pageKind="consultant"
+  refSlug={slug}
+  nav="consultants"
+  description={c ? `${c.name}｜${specialtyNames.join('、')}｜服務${regionNames.join('、')}。${c.bio}` : `${name} 目前暫停服務，歡迎聯繫 HunterWebs 官方 LINE。`}
+>
+  <p><a href="/consultants">← 回顧問團隊</a></p>
+  {paused || !c ? (
+    <article class="card">
+      <h1>{name}</h1>
+      <p class="notice notice-warn">此顧問目前暫停服務</p>
+      <p>歡迎聯繫公司官方 LINE，我們會為你安排其他合適的顧問。</p>
+      <BookingLink booking={booking} consultant="company" from="profile" label="聯繫公司官方 LINE" id="profile" />
+    </article>
+  ) : (
+    <article class="card" style="display:grid;gap:16px">
+      <header style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+        {photo ? (
+          <img class="avatar avatar-lg" src={photo} alt={`${c.name} 的照片`} width="112" height="112" />
+        ) : (
+          <span class="avatar avatar-lg avatar-fallback" aria-hidden="true">{[...c.name][0]}</span>
+        )}
+        <div>
+          <h1>{c.name}</h1>
+          <div>{specialtyNames.map((s) => <span class="tag">{s}</span>)}</div>
+        </div>
+      </header>
+      <dl style="display:grid;gap:8px;margin:0">
+        <div><dt class="muted small">服務地區</dt><dd style="margin:0">{regionNames.join('、')}</dd></div>
+        <div><dt class="muted small">服務時間</dt><dd style="margin:0">{c.serviceHours}</dd></div>
+        {c.lineId && <div><dt class="muted small">LINE ID</dt><dd style="margin:0">{c.lineId}</dd></div>}
+      </dl>
+      <section aria-labelledby="bio">
+        <h2 id="bio">關於我</h2>
+        <p>{c.bio}</p>
+      </section>
+      <BookingLink booking={booking} consultant={c.slug} from="profile" id="profile" />
+      {booking.target === 'company' && <p class="small muted">這位顧問的 LINE 暫時無法使用，預約會先由公司官方 LINE 為你轉介。</p>}
+    </article>
+  )}
+</BaseLayout>
