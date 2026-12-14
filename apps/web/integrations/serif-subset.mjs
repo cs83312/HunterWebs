@@ -81,10 +81,12 @@ function walk(dir, ext, out = []) {
 }
 
 export default function serifSubset() {
+  let base = '';
   return {
     name: 'hunterwebs:serif-subset',
     hooks: {
-      'astro:config:setup': ({ command, injectScript }) => {
+      'astro:config:setup': ({ command, injectScript, config }) => {
+        base = (config.base ?? '/').replace(/\/$/, '');
         if (command === 'dev') injectScript('page-ssr', "import '@fontsource/noto-serif-tc/400.css';");
       },
       'astro:build:done': async ({ dir, logger }) => {
@@ -111,7 +113,7 @@ export default function serifSubset() {
           bytes += buf.length;
           rules.push(
             `@font-face{font-family:'Noto Serif TC';font-style:normal;font-weight:400;font-display:swap;` +
-              `src:url(/_astro/${name}) format('woff2');unicode-range:${toRange(cps)}}`,
+              `src:url(${base}/_astro/${name}) format('woff2');unicode-range:${toRange(cps)}}`,
           );
         }
 

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 // Page rhythm (004 contracts/page-rhythm.md): canvas (heading slot + category tabs) → soft (articles).
 import Section from './Section.astro';
 import { CATEGORY_LABEL, type ArticleContent } from '../lib/content';
@@ -15,9 +16,9 @@ const cats = Object.entries(CATEGORY_LABEL) as [ArticleContent['category'], stri
 <Section surface="canvas">
 <slot />
 <nav class="category-nav" aria-label="文章分類">
-  <a href="/insights" aria-current={current === 'all' ? 'page' : undefined}>全部</a>
+  <a href={withBase('/insights')} aria-current={current === 'all' ? 'page' : undefined}>全部</a>
   {cats.map(([code, label]) => (
-    <a href={`/insights/category/${code}`} aria-current={current === code ? 'page' : undefined}>{label}</a>
+    <a href={withBase(`/insights/category/${code}`)} aria-current={current === code ? 'page' : undefined}>{label}</a>
   ))}
 </nav>
 </Section>
@@ -30,7 +31,7 @@ const cats = Object.entries(CATEGORY_LABEL) as [ArticleContent['category'], stri
       <li class="card" data-testid="article-item" data-slug={a.slug}>
         <span class="tag">{CATEGORY_LABEL[a.category]}</span>
         {a.aiAssisted && <span class="tag">AI 協作</span>}
-        <div><a class="title" href={`/insights/${a.slug}`}>{a.title}</a></div>
+        <div><a class="title" href={withBase(`/insights/${a.slug}`)}>{a.title}</a></div>
         <p class="small muted m-0 mt-xxs"><time datetime={a.publishedAt}>{fmt.format(new Date(a.publishedAt))}</time>・{a.authorName}</p>
       </li>
     ))}

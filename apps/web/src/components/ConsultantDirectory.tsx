@@ -5,6 +5,7 @@ import { useMemo, useState } from 'preact/hooks';
 import type { SpecialtyTree } from '@hunterwebs/core/matching/index';
 import { track } from '../lib/analytics';
 import { filterConsultants } from '../lib/filter';
+import { withBase } from '../lib/base';
 
 export interface DirectoryConsultant {
   slug: string;
@@ -52,7 +53,7 @@ function Card({ c, tree, regionName }: { c: DirectoryConsultant; tree: Specialty
         )}
         <div>
           <h3>
-            <a href={`/consultants/${c.slug}`}>{c.name}</a>
+            <a href={withBase(`/consultants/${c.slug}`)}>{c.name}</a>
           </h3>
           <p class="small muted m-0">
             服務地區：{c.regions.map(regionName).join('、')}
@@ -90,7 +91,7 @@ function Card({ c, tree, regionName }: { c: DirectoryConsultant; tree: Specialty
             <p class="small">{c.booking.lineId ? `LINE ID：${c.booking.lineId}` : '用手機 LINE 掃描'}</p>
           </div>
         </div>
-        <a class="btn btn-ghost" href={`/consultants/${c.slug}`}>
+        <a class="btn btn-ghost" href={withBase(`/consultants/${c.slug}`)}>
           看完整介紹
         </a>
       </div>

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 // Article page (FR-019..022): four-part reading guide, all sources in new tabs, AI + reviewer label, CTAs.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/Section.astro';
@@ -25,7 +26,7 @@ const sections = [
 <BaseLayout title={a.title} pageKind="article" refSlug={a.slug} nav="insights" description={a.summaryMd.slice(0, 120)}>
   <Section surface="canvas">
     <article class="prose" data-article={a.slug} data-category={a.category}>
-      <p><a href={`/insights/category/${a.category}`}>{CATEGORY_LABEL[a.category]}</a></p>
+      <p><a href={withBase(`/insights/category/${a.category}`)}>{CATEGORY_LABEL[a.category]}</a></p>
       <h1>{a.title}</h1>
       <p class="small muted">
         <time datetime={a.publishedAt}>{fmt.format(new Date(a.publishedAt))}</time>・作者 {a.authorName}
@@ -51,7 +52,7 @@ const sections = [
           ))}
         </ol>
       </section>
-      <p>想找懂這個產業的人聊聊？<a href="/consultants" data-cta="directory">看顧問團隊</a></p>
+      <p>想找懂這個產業的人聊聊？<a href={withBase('/consultants')} data-cta="directory">看顧問團隊</a></p>
     </div>
   </Section>
 

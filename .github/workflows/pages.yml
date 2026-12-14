@@ -1,0 +1,61 @@
+name: Deploy to GitHub Pages
+
+# Static showcase build of apps/web on GitHub Pages (https://cs83312.github.io/HunterWebs/).
+# Only the pre-rendered pages are published; /api/* (forms, exports) needs the Cloudflare deployment
+# and does not work here. Needs repo secrets PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY
+# (public anon key, protected by RLS). Never add server-side secrets to this workflow.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        env:
+          PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}
+        run: npm run build -w apps/web
+
+      - name: No secrets in build output
+        run: npm run test:build-output
+
+      # The Cloudflare adapter nests the static files under the base path (dist/client/<repo>/).
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist/client/${{ github.event.repository.name }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

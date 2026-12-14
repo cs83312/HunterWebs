@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AssessmentForm from '../../components/AssessmentForm';
 import Section from '../../components/Section.astro';
@@ -26,7 +27,7 @@ const set = content.assessmentSet;
   ) : (
     <Section surface="canvas">
       <h1>適性評估</h1>
-      <p class="notice notice-warn">問卷正在更新中，請稍後再來，或直接<a href="/consultants">瀏覽顧問團隊</a>。</p>
+      <p class="notice notice-warn">問卷正在更新中，請稍後再來，或直接<a href={withBase('/consultants')}>瀏覽顧問團隊</a>。</p>
     </Section>
   )}
 </BaseLayout>

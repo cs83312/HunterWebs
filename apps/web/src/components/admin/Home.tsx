@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { browserDb } from '../../lib/supabase-browser';
 import type { Me } from './AdminApp';
+import { withBase } from '../../lib/base';
 
 interface Usage {
   bytes?: number;
@@ -37,7 +38,7 @@ export default function Home({ me }: { me: Me }) {
         <div class="card">
           <h2>我的推薦名單</h2>
           <p class="muted">查看推薦你的求職者作答摘要；有同意留下聯絡資料的，可以直接聯繫。</p>
-          <a class="btn btn-secondary" href="/admin/leads">
+          <a class="btn btn-secondary" href={withBase('/admin/leads')}>
             查看名單
           </a>
         </div>
@@ -50,7 +51,7 @@ export default function Home({ me }: { me: Me }) {
         <div class="card">
           <h2>產業專欄</h2>
           <p class="muted">撰寫文章草稿、附上資料來源後送審，審核通過就會發布。</p>
-          <a class="btn btn-secondary" href="/admin/articles">
+          <a class="btn btn-secondary" href={withBase('/admin/articles')}>
             管理文章
           </a>
         </div>

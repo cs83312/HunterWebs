@@ -41,6 +41,8 @@ const DEPS = ['zod', '@supabase/supabase-js', 'preact', 'preact/hooks', 'preact/
 
 export default defineConfig({
   site: process.env.SITE_URL ?? 'https://hunterwebs.tw',
+  // Sub-path deploys (GitHub Pages project site sets BASE_PATH=/HunterWebs). Unset = domain root.
+  base: process.env.BASE_PATH || undefined,
   output: 'static',
   trailingSlash: 'never',
   adapter: cloudflare({

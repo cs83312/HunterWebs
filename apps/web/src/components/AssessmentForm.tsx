@@ -6,6 +6,7 @@ import { getConsent, track } from '../lib/analytics';
 import { createDraftStore, type Answers } from '../lib/draft';
 import { captureSource, hasAnySource } from '../lib/source';
 import type { QuestionContent } from '../lib/content';
+import { withBase } from '../lib/base';
 
 interface Props {
   setId: string;
@@ -318,7 +319,7 @@ export default function AssessmentForm(props: Props) {
                       </span>
                     )}
                     <h3>
-                      <a href={`/consultants/${r.slug}`}>{r.name}</a>
+                      <a href={withBase(`/consultants/${r.slug}`)}>{r.name}</a>
                     </h3>
                   </header>
                   <ul class="reasons" data-testid="reasons" aria-label="推薦理由">
@@ -370,7 +371,7 @@ export default function AssessmentForm(props: Props) {
       <>
         <h2 id="next-steps">下一步</h2>
         <div class="btn-row">
-          <a class="btn btn-secondary" href="/consultants">
+          <a class="btn btn-secondary" href={withBase('/consultants')}>
             看所有顧問
           </a>
           <button

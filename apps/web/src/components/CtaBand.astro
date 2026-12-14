@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 // Coral call-to-action band (004 contracts/theme-classes.md): at most one per page, always last before the footer.
 interface Props {
   title: string;
@@ -16,7 +17,7 @@ const { title, text, href, label, cta } = Astro.props;
     <div class="cta-band">
       <h2>{title}</h2>
       <p>{text}</p>
-      <a class="btn btn-cream" href={href} data-cta={cta}>{label}</a>
+      <a class="btn btn-cream" href={withBase(href)} data-cta={cta}>{label}</a>
     </div>
   </div>
 </section>

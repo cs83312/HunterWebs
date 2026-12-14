@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import { CATEGORY_LABEL, getContent } from '../lib/content';
@@ -23,8 +24,8 @@ const sampleSpecialties = (sample?.specialties ?? []).slice(0, 3).map((code) => 
           先花 3 分鐘做適性評估，我們會推薦最適合陪你找工作的顧問。
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="/assessment">開始評估</a>
-          <a class="btn btn-secondary" href="/consultants">認識顧問</a>
+          <a class="btn btn-primary" href={withBase('/assessment')}>開始評估</a>
+          <a class="btn btn-secondary" href={withBase('/consultants')}>認識顧問</a>
         </div>
       </div>
       <div class="reco-card" data-testid="reco-card">
@@ -60,20 +61,20 @@ const sampleSpecialties = (sample?.specialties ?? []).slice(0, 3).map((code) => 
       <div class="card">
         <h3>職能與性向測驗</h3>
         <p class="muted">12 題了解你的工作風格與適合的職務類型，結果完全匿名。</p>
-        <a class="btn btn-secondary" href="/aptitude">開始測驗</a>
+        <a class="btn btn-secondary" href={withBase('/aptitude')}>開始測驗</a>
       </div>
       <div class="card">
         <h3>產業觀點</h3>
         {latest.length > 0 ? (
           <ul class="list-indent">
             {latest.map((a) => (
-              <li><a href={`/insights/${a.slug}`}>{a.title}</a> <span class="tag">{CATEGORY_LABEL[a.category]}</span></li>
+              <li><a href={withBase(`/insights/${a.slug}`)}>{a.title}</a> <span class="tag">{CATEGORY_LABEL[a.category]}</span></li>
             ))}
           </ul>
         ) : (
           <p class="muted">科技、金融與管理層的產業導讀即將上線。</p>
         )}
-        <a class="btn btn-secondary" href="/insights">看所有文章</a>
+        <a class="btn btn-secondary" href={withBase('/insights')}>看所有文章</a>
       </div>
     </div>
   </Section>

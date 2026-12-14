@@ -1,6 +1,7 @@
 // Admin login (research R5): Supabase email + password.
 import { useEffect, useState } from 'preact/hooks';
 import { browserDb } from '../../lib/supabase-browser';
+import { withBase } from '../../lib/base';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -12,7 +13,7 @@ export default function Login() {
     browserDb()
       .auth.getSession()
       .then(({ data }) => {
-        if (data.session) location.replace('/admin');
+        if (data.session) location.replace(withBase('/admin'));
       });
   }, []);
 
@@ -26,7 +27,7 @@ export default function Login() {
       setError('登入失敗：Email 或密碼不正確。');
       return;
     }
-    location.assign('/admin');
+    location.assign(withBase('/admin'));
   };
 
   return (

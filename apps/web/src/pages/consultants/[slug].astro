@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 // Shareable consultant page (FR-004). Paused consultants keep their URL but point to the company LINE.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BookingLink from '../../components/BookingLink.astro';
@@ -39,7 +40,7 @@ const name = c?.name ?? pausedName;
 >
   {paused || !c ? (
     <Section surface="canvas">
-      <p><a href="/consultants">← 回顧問團隊</a></p>
+      <p><a href={withBase('/consultants')}>← 回顧問團隊</a></p>
       <h1>{name}</h1>
       <p class="notice notice-warn">此顧問目前暫停服務</p>
       <p>歡迎聯繫公司官方 LINE，我們會為你安排其他合適的顧問。</p>
@@ -48,7 +49,7 @@ const name = c?.name ?? pausedName;
   ) : (
     <>
       <Section surface="canvas">
-        <p><a href="/consultants">← 回顧問團隊</a></p>
+        <p><a href={withBase('/consultants')}>← 回顧問團隊</a></p>
         <article class="stack">
           <header class="row">
             {photo ? (

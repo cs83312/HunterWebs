@@ -2,6 +2,7 @@
 // Card content itself comes from the consultant sheet (research R4), so only status is editable here.
 import { useCallback, useEffect, useState } from 'preact/hooks';
 import { browserDb, fmtDateTime, staffPost } from '../../lib/supabase-browser';
+import { withBase } from '../../lib/base';
 
 interface Row {
   id: string;
@@ -68,7 +69,7 @@ export default function Consultants() {
               return (
                 <tr key={r.id}>
                   <td>
-                    <a href={`/consultants/${r.slug}`} target="_blank" rel="noopener">
+                    <a href={withBase(`/consultants/${r.slug}`)} target="_blank" rel="noopener">
                       {r.name}
                     </a>
                   </td>

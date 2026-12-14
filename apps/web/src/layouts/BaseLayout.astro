@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 // Public page shell: zh-TW, mobile-first, consent banner, analytics + booking wiring (constitution II, VI).
 import '../styles/tokens.css';
 import '../styles/fonts.css';
@@ -16,10 +17,10 @@ interface Props {
 const { title, description = 'HunterWebs 獵頭顧問：找到懂你產業的顧問，在 LINE 上直接預約諮詢。', pageKind, refSlug, nav } = Astro.props;
 const fullTitle = title === 'HunterWebs' ? title : `${title}｜HunterWebs 獵頭顧問`;
 const links = [
-  { key: 'consultants', href: '/consultants', label: '顧問團隊' },
-  { key: 'assessment', href: '/assessment', label: '適性評估' },
-  { key: 'aptitude', href: '/aptitude', label: '性向測驗' },
-  { key: 'insights', href: '/insights', label: '產業觀點' },
+  { key: 'consultants', href: withBase('/consultants'), label: '顧問團隊' },
+  { key: 'assessment', href: withBase('/assessment'), label: '適性評估' },
+  { key: 'aptitude', href: withBase('/aptitude'), label: '性向測驗' },
+  { key: 'insights', href: withBase('/insights'), label: '產業觀點' },
 ];
 ---
 <!doctype html>
@@ -32,14 +33,14 @@ const links = [
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta name="theme-color" content="#faf9f5" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).toString()} />}
   </head>
   <body data-page-kind={pageKind} data-ref={refSlug}>
     <a class="skip-link" href="#main">跳到主要內容</a>
     <header class="site-header">
       <div class="container">
-        <a class="wordmark brand" href="/">HunterWebs</a>
+        <a class="wordmark brand" href={withBase('/')}>HunterWebs</a>
         <nav class="site-nav" aria-label="主選單">
           <ul>
             {links.map((l) => (

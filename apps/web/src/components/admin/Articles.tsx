@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'preact/hooks';
 import { browserDb, fmtDateTime, staffPost } from '../../lib/supabase-browser';
 import type { Me } from './AdminApp';
+import { withBase } from '../../lib/base';
 
 type Status = 'draft' | 'in_review' | 'published' | 'archived';
 type Category = 'tech' | 'finance' | 'management';
@@ -221,7 +222,7 @@ function Editor({ me, id, onDone }: { me: Me; id: string | null; onDone: (msg: s
           )}
         </div>
       )}
-      <a href="/admin/articles">← 回文章列表</a>
+      <a href={withBase('/admin/articles')}>← 回文章列表</a>
     </div>
   );
 }
@@ -248,7 +249,7 @@ export default function Articles({ me }: { me: Me }) {
   }, [load, editing]);
 
   if (editing !== null) {
-    return <Editor me={me} id={editing || null} onDone={(msg) => { sessionStorage.setItem('hw_admin_msg', msg); location.assign('/admin/articles'); }} />;
+    return <Editor me={me} id={editing || null} onDone={(msg) => { sessionStorage.setItem('hw_admin_msg', msg); location.assign(withBase('/admin/articles')); }} />;
   }
 
   const flash = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('hw_admin_msg') : null;
@@ -291,7 +292,7 @@ export default function Articles({ me }: { me: Me }) {
     <div class="form-grid">
       <h1>文章</h1>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/admin/articles?new=1">
+        <a class="btn btn-primary" href={withBase('/admin/articles?new=1')}>
           寫一篇新文章
         </a>
       </div>
@@ -318,7 +319,7 @@ export default function Articles({ me }: { me: Me }) {
                 <tr key={a.id}>
                   <td>
                     {a.status === 'published' ? (
-                      <a href={`/insights/${a.slug}`} target="_blank" rel="noopener">
+                      <a href={withBase(`/insights/${a.slug}`)} target="_blank" rel="noopener">
                         {a.title}
                       </a>
                     ) : (
@@ -334,7 +335,7 @@ export default function Articles({ me }: { me: Me }) {
                   <td>
                     <div class="btn-row">
                       {(mine || me.role === 'admin') && (a.status === 'draft' || a.status === 'in_review') && (
-                        <a class="btn btn-ghost" href={`/admin/articles?id=${a.id}`}>
+                        <a class="btn btn-ghost" href={withBase(`/admin/articles?id=${a.id}`)}>
                           編輯
                         </a>
                       )}

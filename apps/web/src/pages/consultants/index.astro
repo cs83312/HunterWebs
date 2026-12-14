@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import ConsultantDirectory, { type DirectoryConsultant } from '../../components/ConsultantDirectory';
@@ -37,7 +38,7 @@ const consultants: DirectoryConsultant[] = catalog.consultants
     company={company(content)}
   >
     <h1>顧問團隊</h1>
-    <p class="muted">選擇服務地區或專業領域，找到最懂你的顧問。不確定從哪開始？<a href="/assessment">先做適性評估</a>。</p>
+    <p class="muted">選擇服務地區或專業領域，找到最懂你的顧問。不確定從哪開始？<a href={withBase('/assessment')}>先做適性評估</a>。</p>
   </ConsultantDirectory>
   <CtaBand
     title="不確定找哪位顧問？"

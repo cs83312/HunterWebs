@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'preact/hooks';
 import { browserDb } from '../../lib/supabase-browser';
 import type { Me } from './AdminApp';
+import { withBase } from '../../lib/base';
 
 interface Profile {
   id: string;
@@ -108,10 +109,10 @@ export default function Competency({ me }: { me: Me }) {
     <div class="form-grid">
       <h1>職能資料庫</h1>
       <div role="group" aria-label="職能資料庫檢視" class="btn-row">
-        <a class="btn btn-ghost" href="/admin/competency">
+        <a class="btn btn-ghost" href={withBase('/admin/competency')}>
           全部職能定義
         </a>
-        <a class="btn btn-ghost" href="/admin/competency?view=pending">
+        <a class="btn btn-ghost" href={withBase('/admin/competency?view=pending')}>
           待確認（{pending.length}）
         </a>
       </div>
@@ -123,7 +124,7 @@ export default function Competency({ me }: { me: Me }) {
         <ul class="article-list">
           {matches.map((p) => (
             <li class="card" key={p.id}>
-              <a class="title" href={`/admin/competency?id=${p.id}`}>
+              <a class="title" href={withBase(`/admin/competency?id=${p.id}`)}>
                 {p.job_title}
               </a>
             </li>
@@ -221,7 +222,7 @@ export default function Competency({ me }: { me: Me }) {
           <ul class="article-list">
             {profiles.map((p) => (
               <li class="card" key={p.id}>
-                <a class="title" href={`/admin/competency?id=${p.id}`}>
+                <a class="title" href={withBase(`/admin/competency?id=${p.id}`)}>
                   {p.job_title}
                 </a>
                 <p class="small muted m-0">

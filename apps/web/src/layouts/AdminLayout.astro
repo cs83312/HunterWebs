@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 // Admin shell: no public navigation, not indexed. Everything inside runs in the browser under RLS.
 import '../styles/tokens.css';
 import '../styles/fonts.css';
@@ -16,13 +17,13 @@ const { title } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title}｜HunterWebs 後台</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
   </head>
   <body class="admin">
     <header class="site-header">
       <div class="container">
-        <a class="wordmark brand" href="/admin">HunterWebs&nbsp;後台</a>
-        <a class="small" href="/">回到網站</a>
+        <a class="wordmark brand" href={withBase('/admin')}>HunterWebs&nbsp;後台</a>
+        <a class="small" href={withBase('/')}>回到網站</a>
       </div>
     </header>
     <main id="main">

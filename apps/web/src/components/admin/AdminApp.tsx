@@ -9,6 +9,7 @@ import Dashboard from './Dashboard';
 import Exports from './Exports';
 import Home from './Home';
 import Leads from './Leads';
+import { withBase } from '../../lib/base';
 
 export type Section = 'home' | 'leads' | 'consultants' | 'articles' | 'dashboard' | 'exports' | 'competency';
 
@@ -21,12 +22,12 @@ export interface Me {
 }
 
 const NAV: { section: Section; href: string; label: string; adminOnly?: boolean }[] = [
-  { section: 'leads', href: '/admin/leads', label: '我的推薦名單' },
-  { section: 'articles', href: '/admin/articles', label: '文章' },
-  { section: 'consultants', href: '/admin/consultants', label: '顧問管理', adminOnly: true },
-  { section: 'dashboard', href: '/admin/dashboard', label: '儀表板', adminOnly: true },
-  { section: 'exports', href: '/admin/exports', label: '匯出', adminOnly: true },
-  { section: 'competency', href: '/admin/competency', label: '職能資料庫' },
+  { section: 'leads', href: withBase('/admin/leads'), label: '我的推薦名單' },
+  { section: 'articles', href: withBase('/admin/articles'), label: '文章' },
+  { section: 'consultants', href: withBase('/admin/consultants'), label: '顧問管理', adminOnly: true },
+  { section: 'dashboard', href: withBase('/admin/dashboard'), label: '儀表板', adminOnly: true },
+  { section: 'exports', href: withBase('/admin/exports'), label: '匯出', adminOnly: true },
+  { section: 'competency', href: withBase('/admin/competency'), label: '職能資料庫' },
 ];
 
 const ADMIN_ONLY = new Set(NAV.filter((n) => n.adminOnly).map((n) => n.section));
@@ -49,7 +50,7 @@ export default function AdminApp({ section }: { section: Section }) {
       const { data } = await db.auth.getSession();
       const user = data.session?.user;
       if (!user) {
-        location.replace('/admin/login');
+        location.replace(withBase('/admin/login'));
         return;
       }
       const { data: staff, error: e } = await db
@@ -73,7 +74,7 @@ export default function AdminApp({ section }: { section: Section }) {
 
   const logout = async () => {
     await browserDb().auth.signOut();
-    location.replace('/admin/login');
+    location.replace(withBase('/admin/login'));
   };
 
   if (error) return <p class="notice notice-error">{error}</p>;
