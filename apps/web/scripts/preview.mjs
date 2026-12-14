@@ -8,7 +8,8 @@ import { spawn } from 'node:child_process';
 import { copyFileSync, existsSync, rmSync, watch } from 'node:fs';
 import http from 'node:http';
 
-const PUBLIC_PORT = 4321;
+// PREVIEW_PORT lets e2e run beside a dev server that already holds 4321.
+const PUBLIC_PORT = Number(process.env.PREVIEW_PORT ?? 4321);
 const INTERNAL_PORTS = [4331, 4332];
 const source = '.dev.vars.local';
 const target = 'dist/server/.dev.vars';

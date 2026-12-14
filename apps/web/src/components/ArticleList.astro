@@ -1,4 +1,6 @@
 ---
+// Page rhythm (004 contracts/page-rhythm.md): canvas (heading slot + category tabs) → soft (articles).
+import Section from './Section.astro';
 import { CATEGORY_LABEL, type ArticleContent } from '../lib/content';
 
 interface Props {
@@ -10,12 +12,16 @@ const { articles, current } = Astro.props;
 const fmt = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', year: 'numeric', month: 'long', day: 'numeric' });
 const cats = Object.entries(CATEGORY_LABEL) as [ArticleContent['category'], string][];
 ---
+<Section surface="canvas">
+<slot />
 <nav class="category-nav" aria-label="文章分類">
   <a href="/insights" aria-current={current === 'all' ? 'page' : undefined}>全部</a>
   {cats.map(([code, label]) => (
     <a href={`/insights/category/${code}`} aria-current={current === code ? 'page' : undefined}>{label}</a>
   ))}
 </nav>
+</Section>
+<Section surface="soft">
 {articles.length === 0 ? (
   <p class="muted">這個分類還沒有文章，敬請期待。</p>
 ) : (
@@ -25,8 +31,9 @@ const cats = Object.entries(CATEGORY_LABEL) as [ArticleContent['category'], stri
         <span class="tag">{CATEGORY_LABEL[a.category]}</span>
         {a.aiAssisted && <span class="tag">AI 協作</span>}
         <div><a class="title" href={`/insights/${a.slug}`}>{a.title}</a></div>
-        <p class="small muted" style="margin:4px 0 0"><time datetime={a.publishedAt}>{fmt.format(new Date(a.publishedAt))}</time>・{a.authorName}</p>
+        <p class="small muted m-0 mt-xxs"><time datetime={a.publishedAt}>{fmt.format(new Date(a.publishedAt))}</time>・{a.authorName}</p>
       </li>
     ))}
   </ul>
 )}
+</Section>

@@ -1,0 +1,22 @@
+---
+// Coral call-to-action band (004 contracts/theme-classes.md): at most one per page, always last before the footer.
+interface Props {
+  title: string;
+  text: string;
+  href: string;
+  /** Button text, starting with a verb. */
+  label: string;
+  /** Optional data-cta value for click tracking (article pages). */
+  cta?: string;
+}
+const { title, text, href, label, cta } = Astro.props;
+---
+<section class="section" data-surface="coral">
+  <div class="container">
+    <div class="cta-band">
+      <h2>{title}</h2>
+      <p>{text}</p>
+      <a class="btn btn-cream" href={href} data-cta={cta}>{label}</a>
+    </div>
+  </div>
+</section>

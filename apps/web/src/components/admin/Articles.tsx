@@ -186,7 +186,7 @@ function Editor({ me, id, onDone }: { me: Me; id: string | null; onDone: (msg: s
       <fieldset>
         <legend>資料來源（至少 1 個，必須是 https 網址）</legend>
         {d.sources.map((s, i) => (
-          <div class="form-grid" style="margin-bottom:12px" key={i}>
+          <div class="form-grid mb-sm" key={i}>
             <label class="field">
               來源 {i + 1} 標題
               <input type="text" value={s.title} disabled={!editable} onInput={(e) => set('sources', d.sources.map((x, j) => (j === i ? { ...x, title: (e.target as HTMLInputElement).value } : x)))} />
@@ -195,7 +195,7 @@ function Editor({ me, id, onDone }: { me: Me; id: string | null; onDone: (msg: s
               來源 {i + 1} 網址
               <input type="url" value={s.url} disabled={!editable} onInput={(e) => set('sources', d.sources.map((x, j) => (j === i ? { ...x, url: (e.target as HTMLInputElement).value } : x)))} />
             </label>
-            {s.check_ok === false && <p class="small" style="color:var(--danger)">上次檢查無法開啟這個連結</p>}
+            {s.check_ok === false && <p class="small status status-error">上次檢查無法開啟這個連結</p>}
           </div>
         ))}
         {editable && (
@@ -370,7 +370,7 @@ export default function Articles({ me }: { me: Me }) {
         </table>
       </div>
       {rejecting && (
-        <div role="dialog" aria-modal="true" aria-labelledby="reject-title" class="card" style="position:fixed;inset:auto 12px 12px;z-index:60;max-width:520px;margin:0 auto">
+        <div role="dialog" aria-modal="true" aria-labelledby="reject-title" class="card modal-card">
           <h2 id="reject-title">退回「{rejecting.title}」</h2>
           <label class="field">
             退回原因

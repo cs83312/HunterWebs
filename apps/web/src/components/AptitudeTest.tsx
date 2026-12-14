@@ -1,5 +1,6 @@
 // Aptitude test, one question at a time (US4, FR-015, FR-016, FR-018). Results are anonymous; the draft
 // (answers + position) stays on this device.
+import type { ComponentChildren, VNode } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { track } from '../lib/analytics';
 import { createDraftStore } from '../lib/draft';
@@ -11,6 +12,8 @@ interface Props {
   questions: QuestionContent[];
   dimensions: { code: string; name: string }[];
   company: { lineUrl: string; lineId: string };
+  /** Page heading and intro from Astro, kept in the canvas section. */
+  children?: ComponentChildren;
 }
 
 interface Result {
@@ -28,7 +31,24 @@ const SCALE = [
 
 const INDEX_KEY = '__index';
 
-export default function AptitudeTest({ setId, setVersion, questions, dimensions, company }: Props) {
+export default function AptitudeTest({ setId, setVersion, questions, dimensions, company, children }: Props) {
+  // Page rhythm (004 contracts/page-rhythm.md): canvas (intro + test) → soft (result).
+  const frame = (body: VNode | null, result?: VNode) => (
+    <>
+      <section class="section" data-surface="canvas">
+        <div class="container">
+          {children}
+          {body}
+        </div>
+      </section>
+      {result && (
+        <section class="section" data-surface="soft" aria-label="測驗結果">
+          <div class="container">{result}</div>
+        </section>
+      )}
+    </>
+  );
+
   const store = useMemo(
     () => (typeof localStorage === 'undefined' ? null : createDraftStore('aptitude', setVersion, localStorage)),
     [setVersion],
@@ -103,14 +123,15 @@ export default function AptitudeTest({ setId, setVersion, questions, dimensions,
   };
 
   if (result) {
-    return (
+    return frame(
+      null,
       <div class="report" aria-live="polite">
         <section class="card">
           <h2>你的特質剖析</h2>
-          <ul style="list-style:none;padding:0;display:grid;gap:10px">
+          <ul class="list-plain stack-sm">
             {dimensions.map((d) => (
               <li data-testid="dimension-score" key={d.code}>
-                <div style="display:flex;justify-content:space-between">
+                <div class="row-between">
                   <span>{d.name}</span>
                   <strong>{result.scores[d.code] ?? 0}</strong>
                 </div>
@@ -133,7 +154,7 @@ export default function AptitudeTest({ setId, setVersion, questions, dimensions,
           <p class="muted small">這是依你的作答整理的初步建議；想更了解結果，可以請顧問幫你解讀。</p>
           <div class="booking">
             <a
-              class="btn btn-line"
+              class="btn btn-line btn-secondary"
               href={company.lineUrl}
               target="_blank"
               rel="noopener"
@@ -146,12 +167,12 @@ export default function AptitudeTest({ setId, setVersion, questions, dimensions,
             </a>
           </div>
         </section>
-      </div>
+      </div>,
     );
   }
 
   if (resume) {
-    return (
+    return frame(
       <div class="card">
         <p>你上次的測驗還沒完成，要從上次的進度繼續嗎？</p>
         <div class="btn-row">
@@ -181,14 +202,14 @@ export default function AptitudeTest({ setId, setVersion, questions, dimensions,
             重新開始
           </button>
         </div>
-      </div>
+      </div>,
     );
   }
 
-  if (!q) return null;
+  if (!q) return frame(null);
   const last = index === total - 1;
 
-  return (
+  return frame(
     <div class="form-grid">
       <div>
         <p class="progress" data-testid="progress">
@@ -237,6 +258,6 @@ export default function AptitudeTest({ setId, setVersion, questions, dimensions,
           </button>
         )}
       </div>
-    </div>
+    </div>,
   );
 }

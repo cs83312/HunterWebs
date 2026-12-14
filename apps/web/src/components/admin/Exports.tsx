@@ -47,7 +47,7 @@ export default function Exports() {
   };
 
   return (
-    <form class="form-grid" style="max-width:560px" onSubmit={submit}>
+    <form class="form-grid max-w-lg" onSubmit={submit}>
       <h1>匯出資料</h1>
       <p class="small muted">匯出內容只有彙總數字；B2B 報告中人數少於 5 的項目會顯示為「&lt;5」。聯絡資料永遠不會被匯出。</p>
       <label class="field">

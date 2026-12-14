@@ -1,6 +1,8 @@
 ---
 // Article page (FR-019..022): four-part reading guide, all sources in new tabs, AI + reviewer label, CTAs.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import { CATEGORY_LABEL, getContent } from '../../lib/content';
 import { renderMarkdown } from '../../lib/markdown';
 
@@ -21,39 +23,45 @@ const sections = [
 ];
 ---
 <BaseLayout title={a.title} pageKind="article" refSlug={a.slug} nav="insights" description={a.summaryMd.slice(0, 120)}>
-  <article class="prose" data-article={a.slug} data-category={a.category}>
-    <p><a href={`/insights/category/${a.category}`}>{CATEGORY_LABEL[a.category]}</a></p>
-    <h1>{a.title}</h1>
-    <p class="small muted">
-      <time datetime={a.publishedAt}>{fmt.format(new Date(a.publishedAt))}</time>・作者 {a.authorName}
-    </p>
-    {a.aiAssisted && <p><span class="ai-label" data-testid="ai-label">AI 協作撰寫、經 {a.reviewerName} 審閱</span></p>}
+  <Section surface="canvas">
+    <article class="prose" data-article={a.slug} data-category={a.category}>
+      <p><a href={`/insights/category/${a.category}`}>{CATEGORY_LABEL[a.category]}</a></p>
+      <h1>{a.title}</h1>
+      <p class="small muted">
+        <time datetime={a.publishedAt}>{fmt.format(new Date(a.publishedAt))}</time>・作者 {a.authorName}
+      </p>
+      {a.aiAssisted && <p><span class="ai-label" data-testid="ai-label">AI 協作撰寫、經 {a.reviewerName} 審閱</span></p>}
 
-    {sections.map((s) => (
-      <section aria-labelledby={s.id}>
-        <h2 id={s.id}>{s.title}</h2>
-        <Fragment set:html={renderMarkdown(s.md)} />
+      {sections.map((s) => (
+        <section aria-labelledby={s.id}>
+          <h2 id={s.id}>{s.title}</h2>
+          <Fragment set:html={renderMarkdown(s.md)} />
+        </section>
+      ))}
+    </article>
+  </Section>
+
+  <Section surface="card">
+    <div class="prose">
+      <section class="sources" data-testid="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">資料來源</h2>
+        <ol>
+          {a.sources.map((s) => (
+            <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a></li>
+          ))}
+        </ol>
       </section>
-    ))}
+      <p>想找懂這個產業的人聊聊？<a href="/consultants" data-cta="directory">看顧問團隊</a></p>
+    </div>
+  </Section>
 
-    <section class="sources" data-testid="sources" aria-labelledby="sources-title">
-      <h2 id="sources-title">資料來源</h2>
-      <ol>
-        {a.sources.map((s) => (
-          <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a></li>
-        ))}
-      </ol>
-    </section>
-
-    <section class="card cta" aria-labelledby="next-step">
-      <h2 id="next-step">下一步</h2>
-      <p>想知道這些趨勢和你的職涯有什麼關係？</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="/assessment" data-cta="assessment">開始適性評估</a>
-        <a class="btn btn-secondary" href="/consultants" data-cta="directory">找產業顧問聊聊</a>
-      </div>
-    </section>
-  </article>
+  <CtaBand
+    title="想聊聊你的下一步？"
+    text="做完評估，我們推薦適合你的顧問。"
+    href="/assessment"
+    label="開始評估"
+    cta="assessment"
+  />
   <script>
     import { track } from '../../lib/analytics';
     const el = document.querySelector<HTMLElement>('[data-article]');
@@ -72,7 +80,7 @@ const sections = [
         },
         { passive: true },
       );
-      el.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((link) =>
+      document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((link) =>
         link.addEventListener('click', () => track({ type: 'cta_click', props: { article, target: link.dataset.cta } })),
       );
     }

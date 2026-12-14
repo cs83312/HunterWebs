@@ -1,0 +1,43 @@
+{
+  "manifestVersion": 3,
+  "name": "HunterWeb 設計規範",
+  "namespace": "HunterWeb",
+  "files": [
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/ConsultantCard/README.md",
+    "components/CtaBand/README.md",
+    "components/TextInput/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Badge",
+      "group": "Status",
+      "summary": "標示顧問專長、產業或職能的膠囊標籤，預設 surface-card 底 ink 字。只有「優先推薦」這類真正的重點才用珊瑚膠囊（coral-deep 底白字）。一張卡最多三個標籤。"
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "主要按鈕用 coral-deep 底白字，一個畫面最多一顆，留給這頁真正要做的事（例如「開始測驗」）。其他用次要按鈕：canvas 底、hairline 框。深色區塊上用 surface-dark-elevated 的深色次要按鈕，不反白。高度 44px、圓角 radius-md，按下時主要按鈕變 coral-pre…"
+    },
+    {
+      "name": "ConsultantCard",
+      "group": "Cards",
+      "summary": "顧問列表頁與推薦結果用的顧問卡：形象照或首字頭像、襯線姓名、最多三個專長標籤、一句介紹、「查看介紹」連結。surface-card 底、radius-lg、內距 space-xl。依規格書，卡上絕不放電話、Email 或個人 LINE。"
+    },
+    {
+      "name": "CtaBand",
+      "group": "Sections",
+      "summary": "頁尾前的一整條珊瑚色行動呼籲帶，每頁最多一條。coral 底、ink 襯線標題（珊瑚底上白字對比不足）、一句說明、奶油色按鈕。內距 space-xxl、圓角 radius-lg。"
+    },
+    {
+      "name": "TextInput",
+      "group": "Forms",
+      "summary": "履歷與測驗表單的輸入欄位，高 44px、16px 字（手機不會自動放大）、hairline 邊框。標籤放在欄位上方；焦點時邊框變 coral 並加 coral-ring 外圈；錯誤時邊框與提示字用 error，提示要說怎麼修正。"
+    }
+  ],
+  "assetGroups": []
+}

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import ConsultantDirectory, { type DirectoryConsultant } from '../../components/ConsultantDirectory';
 import { qrSvg, resolveBooking } from '../../lib/booking';
 import { company, consultantPhoto, getContent } from '../../lib/content';
@@ -27,8 +28,6 @@ const consultants: DirectoryConsultant[] = catalog.consultants
 ---
 <BaseLayout title="顧問團隊" pageKind="directory" nav="consultants"
   description="依服務地區與專業領域找到適合你的獵頭顧問，直接在 LINE 預約諮詢。">
-  <h1>顧問團隊</h1>
-  <p class="muted">選擇服務地區或專業領域，找到最懂你的顧問。不確定從哪開始？<a href="/assessment">先做適性評估</a>。</p>
   <ConsultantDirectory
     client:load
     consultants={consultants}
@@ -36,5 +35,14 @@ const consultants: DirectoryConsultant[] = catalog.consultants
     regions={catalog.regions}
     tree={catalog.tree}
     company={company(content)}
+  >
+    <h1>顧問團隊</h1>
+    <p class="muted">選擇服務地區或專業領域，找到最懂你的顧問。不確定從哪開始？<a href="/assessment">先做適性評估</a>。</p>
+  </ConsultantDirectory>
+  <CtaBand
+    title="不確定找哪位顧問？"
+    text="先做三分鐘評估，我們依你的產業與地區推薦。"
+    href="/assessment"
+    label="開始評估"
   />
 </BaseLayout>

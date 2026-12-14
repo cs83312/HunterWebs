@@ -112,30 +112,30 @@ export default function Leads({ me }: { me: Me }) {
       {leads.length === 0 ? (
         <p class="card muted">目前還沒有推薦你的作答。</p>
       ) : (
-        <ul style="list-style:none;padding:0;display:grid;gap:12px">
+        <ul class="list-plain stack-sm">
           {leads.map((l) => {
             const c = contacts.get(l.id);
             return (
               <li class="card" data-testid="lead-row" data-assessment-id={l.id} key={l.id}>
-                <p class="small muted" style="margin:0">
+                <p class="small muted m-0">
                   {fmtDateTime(l.createdAt)}
                   {l.fallback && '・改推薦公司 LINE'}
                 </p>
-                <p style="margin:4px 0 8px">
+                <p class="my-xs">
                   <strong>{l.positioning}</strong>
                 </p>
                 {l.directions.length > 0 && <p class="small">建議方向：{l.directions.join('、')}</p>}
                 {l.recommendations.map((r) => (
-                  <p class="small" key={r.rank} style="margin:0">
+                  <p class="small m-0" key={r.rank}>
                     第 {r.rank} 推薦 {r.name}：{r.reasons.join('、')}
                   </p>
                 ))}
                 {c ? (
-                  <div data-testid="lead-contact" class="consent" style="margin-top:10px">
-                    <p style="margin:0">
+                  <div data-testid="lead-contact" class="consent mt-sm">
+                    <p class="m-0">
                       {[c.name, c.email, c.phone, c.line_id && `LINE ${c.line_id}`].filter(Boolean).join('・')}
                     </p>
-                    <p class="small muted" style="margin:0 0 8px">最後互動：{fmtDateTime(c.last_interaction_at)}</p>
+                    <p class="small muted m-0 mb-xs">最後互動：{fmtDateTime(c.last_interaction_at)}</p>
                     <div class="btn-row">
                       <button type="button" class="btn-secondary" onClick={() => touch(c)}>
                         記錄已聯繫
@@ -148,7 +148,7 @@ export default function Leads({ me }: { me: Me }) {
                     </div>
                   </div>
                 ) : (
-                  <p class="small muted" style="margin-top:8px">匿名作答（沒有留下聯絡資料）</p>
+                  <p class="small muted mt-xs">匿名作答（沒有留下聯絡資料）</p>
                 )}
               </li>
             );
@@ -156,7 +156,7 @@ export default function Leads({ me }: { me: Me }) {
         </ul>
       )}
       {confirming && (
-        <div role="alertdialog" aria-modal="true" aria-labelledby="del-title" class="card" style="position:fixed;inset:auto 12px 12px;z-index:60;max-width:480px;margin:0 auto">
+        <div role="alertdialog" aria-modal="true" aria-labelledby="del-title" class="card modal-card">
           <h2 id="del-title">刪除這筆聯絡資料？</h2>
           <p>刪除後無法復原；匿名的作答與推薦紀錄會保留，並寫入一筆不含個資的稽核紀錄。</p>
           <div class="btn-row">

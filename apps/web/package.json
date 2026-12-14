@@ -9,7 +9,10 @@
     "test": "vitest run --project unit",
     "test:contract": "vitest run --project contract",
     "test:e2e": "playwright test",
-    "lhci": "lhci autorun"
+    "lhci": "lhci autorun",
+    "tokens:sync": "node scripts/sync-tokens.mjs",
+    "lint:colors": "tsx scripts/no-hardcoded-colors.ts",
+    "lint:copy": "tsx scripts/copy-lint.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
@@ -18,15 +21,18 @@
     "astro": "^7.3.5",
     "dotenv": "^18.0.4",
     "happy-dom": "^20.14.5",
+    "subset-font": "^2.10.0",
     "wrangler": "^4.143.0"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.3.3",
     "@astrojs/preact": "^6.0.5",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/noto-serif-tc": "^5.3.2",
+    "@hunterwebs/core": "*",
     "@supabase/supabase-js": "^2.117.2",
     "preact": "^10.29.8",
     "qrcode-generator": "^2.0.4",
-    "zod": "^4.6.5",
-    "@hunterwebs/core": "*"
+    "zod": "^4.6.5"
   }
 }

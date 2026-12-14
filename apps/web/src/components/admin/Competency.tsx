@@ -115,7 +115,7 @@ export default function Competency({ me }: { me: Me }) {
           待確認（{pending.length}）
         </a>
       </div>
-      <label class="field" style="max-width:420px">
+      <label class="field max-w-md">
         搜尋職缺
         <input type="search" aria-label="搜尋職缺" placeholder="例如：半導體製程整合工程師" value={query} onInput={(e) => setQuery((e.target as HTMLInputElement).value)} />
       </label>
@@ -141,28 +141,28 @@ export default function Competency({ me }: { me: Me }) {
         <article class="card">
           <h2>{profile.job_title}</h2>
           <p class="small muted">{profile.status === 'confirmed' ? '已確認（會被評估與測驗引用）' : '草稿（尚未被引用）'}</p>
-          <dl style="display:grid;gap:6px">
+          <dl class="stack-sm">
             <div>
               <dt class="small muted">台灣職業分類</dt>
-              <dd style="margin:0">
+              <dd class="m-0">
                 {profile.tw_code ?? '未對應'} {profile.occupations_tw?.name}
               </dd>
             </div>
             <div>
               <dt class="small muted">O*NET 職業</dt>
-              <dd style="margin:0">
+              <dd class="m-0">
                 {profile.onet_soc ?? '未對應'} {profile.onet_occupations?.title_zh ?? profile.onet_occupations?.title}
               </dd>
             </div>
             {profile.specialties && (
               <div>
                 <dt class="small muted">專業領域</dt>
-                <dd style="margin:0">{profile.specialties.name}</dd>
+                <dd class="m-0">{profile.specialties.name}</dd>
               </div>
             )}
           </dl>
           <h3>技能、特質與評估指標</h3>
-          <ul style="list-style:none;padding:0;display:grid;gap:8px">
+          <ul class="list-plain stack-sm">
             {items.map((it) => {
               const c = it.source === 'case' && it.source_ref ? cases.get(it.source_ref) : null;
               return (
@@ -184,15 +184,15 @@ export default function Competency({ me }: { me: Me }) {
         <section>
           <h2>待確認的 AI 建議</h2>
           <p class="small muted">AI 建議在人工確認之前，不會被評估問卷與測驗引用。</p>
-          <ul style="list-style:none;padding:0;display:grid;gap:10px">
+          <ul class="list-plain stack-sm">
             {pending.map((s) => {
               const p = profiles.find((x) => x.id === s.payload.profile_id);
               return (
                 <li class="card" key={s.id}>
-                  <p class="small muted" style="margin:0">
+                  <p class="small muted m-0">
                     {p?.job_title ?? '（未知職能定義）'}・{s.target === 'profile_item' ? '新增項目' : '職業對應'}・模型 {s.model}
                   </p>
-                  <p style="margin:4px 0 8px">
+                  <p class="my-xs">
                     <strong>
                       {s.target === 'profile_item'
                         ? String(s.payload.name ?? '')
@@ -224,14 +224,14 @@ export default function Competency({ me }: { me: Me }) {
                 <a class="title" href={`/admin/competency?id=${p.id}`}>
                   {p.job_title}
                 </a>
-                <p class="small muted" style="margin:0">
+                <p class="small muted m-0">
                   {p.tw_code ?? '—'}・{p.onet_soc ?? '—'}・{p.status === 'confirmed' ? '已確認' : '草稿'}
                 </p>
               </li>
             ))}
           </ul>
           {isAdmin && (
-            <form class="card form-grid" style="margin-top:16px" onSubmit={create}>
+            <form class="card form-grid mt-md" onSubmit={create}>
               <label class="field">
                 新職能定義的職缺名稱
                 <input type="text" value={newTitle} maxLength={80} onInput={(e) => setNewTitle((e.target as HTMLInputElement).value)} />

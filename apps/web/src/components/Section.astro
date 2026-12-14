@@ -1,0 +1,12 @@
+---
+// Page rhythm block (004 contracts/page-rhythm.md): neighbouring sections must use different surfaces.
+interface Props {
+  surface: 'canvas' | 'soft' | 'card' | 'dark';
+  labelledby?: string;
+  class?: string;
+}
+const { surface, labelledby, class: extra } = Astro.props;
+---
+<section class:list={['section', extra]} data-surface={surface} aria-labelledby={labelledby}>
+  <div class="container"><slot /></div>
+</section>
