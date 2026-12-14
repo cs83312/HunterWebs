@@ -2,7 +2,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
 
-const PAGES = ['/', '/consultants', '/consultants/amy-lin', '/assessment'];
+const PAGES = ['/', '/consultants', '/consultants/amy-lin', '/assessment', '/insights', '/aptitude'];
 
 test.use({ consent: 'decline' });
 

@@ -1,5 +1,7 @@
 ---
 // Admin shell: no public navigation, not indexed. Everything inside runs in the browser under RLS.
+import '../styles/tokens.css';
+import '../styles/fonts.css';
 import '../styles/global.css';
 
 interface Props {
@@ -16,10 +18,10 @@ const { title } = Astro.props;
     <title>{title}｜HunterWebs 後台</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
-  <body>
+  <body class="admin">
     <header class="site-header">
       <div class="container">
-        <a class="brand" href="/admin">Hunter<span>Webs</span>&nbsp;後台</a>
+        <a class="wordmark brand" href="/admin">HunterWebs&nbsp;後台</a>
         <a class="small" href="/">回到網站</a>
       </div>
     </header>

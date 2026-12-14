@@ -26,7 +26,7 @@ export default function ConsentBanner() {
         <button type="button" class="btn-primary" onClick={() => choose('accepted')}>
           同意
         </button>
-        <button type="button" class="btn-ghost" onClick={() => choose('declined')}>
+        <button type="button" class="btn-on-dark" onClick={() => choose('declined')}>
           拒絕
         </button>
       </div>

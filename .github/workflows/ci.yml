@@ -34,6 +34,9 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Theme lint
+        run: npm run lint:colors -w apps/web && npm run lint:copy -w apps/web
+
       - name: Start local Supabase
         run: npx supabase start
 

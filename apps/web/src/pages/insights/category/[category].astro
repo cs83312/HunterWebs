@@ -12,6 +12,7 @@ const { articles } = await getContent();
 const list = articles.filter((a) => a.category === category);
 ---
 <BaseLayout title={`${CATEGORY_LABEL[category]}｜產業觀點`} pageKind="article_list" nav="insights">
-  <h1>產業觀點：{CATEGORY_LABEL[category]}</h1>
-  <ArticleList articles={list} current={category} />
+  <ArticleList articles={list} current={category}>
+    <h1>產業觀點：{CATEGORY_LABEL[category]}</h1>
+  </ArticleList>
 </BaseLayout>

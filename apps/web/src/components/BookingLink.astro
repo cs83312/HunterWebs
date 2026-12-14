@@ -9,15 +9,17 @@ interface Props {
   from: 'card' | 'profile' | 'report' | 'aptitude' | 'article' | 'empty_filter' | 'panic_kit';
   label?: string;
   id: string;
+  /** primary only where booking is the page's main action (consultant page); cards use secondary (004 research R6). */
+  variant?: 'primary' | 'secondary';
 }
 
-const { booking, consultant, from, label = '預約服務', id } = Astro.props;
+const { booking, consultant, from, label = '預約服務', id, variant = 'secondary' } = Astro.props;
 const qrId = `qr-${id}`;
 const svg = qrSvg(booking.href);
 ---
 <div class="booking">
   <a
-    class="btn btn-line"
+    class={`btn btn-line ${variant === 'primary' ? 'btn-primary' : 'btn-secondary'}`}
     href={booking.href}
     target="_blank"
     rel="noopener"
@@ -28,6 +30,7 @@ const svg = qrSvg(booking.href);
     aria-controls={qrId}
     aria-expanded="false"
   >{label}</a>
+  <span class="small muted">{booking.target === 'company' ? '透過官方 LINE 由公司轉介' : '在 LINE 上直接聯繫顧問'}</span>
   <div class="line-qr" id={qrId} data-testid="line-qr" hidden>
     <Fragment set:html={svg} />
     <p class="small">{booking.lineId ? `用手機 LINE 掃描，或搜尋 ID：${booking.lineId}` : '用手機 LINE 掃描加入好友'}</p>

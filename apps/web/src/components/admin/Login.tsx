@@ -30,7 +30,7 @@ export default function Login() {
   };
 
   return (
-    <form class="card form-grid" style="max-width:420px" onSubmit={submit}>
+    <form class="card form-grid max-w-md" onSubmit={submit}>
       <label class="field">
         Email
         <input type="email" autoComplete="username" required value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} />

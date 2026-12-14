@@ -4,6 +4,7 @@ import cloudflare from '@astrojs/cloudflare';
 import preact from '@astrojs/preact';
 import { rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import serifSubset from './integrations/serif-subset.mjs';
 
 /**
  * supabase-js doc comments mention the server key by name; the T076 scan rejects that marker anywhere in
@@ -47,7 +48,7 @@ export default defineConfig({
     prerenderEnvironment: 'node',
     imageService: 'passthrough',
   }),
-  integrations: [preact(), stripLocalSecrets()],
+  integrations: [preact(), stripLocalSecrets(), serifSubset()],
   // allowedHosts: ngrok tunnels to dev / preview. A leading dot matches every subdomain, so a new ngrok
   // URL works without editing this again.
   server: { port: 4321, allowedHosts: ['.ngrok-free.app'] },

@@ -84,8 +84,8 @@ export default function AdminApp({ section }: { section: Section }) {
 
   return (
     <div class="admin-shell">
-      <header style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <p style="margin:0" class="small muted">
+      <header class="row-between">
+        <p class="small muted m-0">
           {me.email}（{me.role === 'admin' ? '管理者' : '顧問'}）
         </p>
         <button type="button" class="btn-ghost" onClick={logout}>

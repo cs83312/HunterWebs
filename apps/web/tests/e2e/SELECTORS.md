@@ -82,3 +82,17 @@ The e2e specs locate UI through these accessible names and `data-testid`s. Imple
 | Competency pending list | link `待確認` |
 | Competency item | `getByTestId('profile-item')`, each with a source label: `台灣職業分類` / `O*NET` / `成功案例` |
 | Aptitude progress | `getByTestId('progress')`, text like `6 / 12` |
+
+## Theme (004-design-theme)
+
+| Element | Selector / rule |
+|---------|-----------------|
+| Page section | `main section[data-surface]` with `canvas` / `soft` / `card` / `dark` / `coral`; neighbours must differ (`theme-rhythm.spec.ts`). Sections nested inside another surface are ignored |
+| Footer | `footer.site-footer[data-surface="dark"]` (public pages only; admin footer is not dark) |
+| CTA band | `.cta-band` inside the last `section[data-surface="coral"]` before the footer; at most one per page |
+| Primary button | `.btn-primary` — at most one visible inside `main` |
+| Dark-section button | `.btn-on-dark` (assessment report booking links, consent banner `拒絕`) |
+| Wordmark | `.wordmark` (header and footer; text `HunterWebs`) |
+| Home example card | `getByTestId('reco-card')` containing `示意`; dynamic name `getByTestId('reco-name')` |
+| Booking links | `.btn-line` no longer means LINE green: it marks a booking link, styled by `.btn-primary` (profile page), `.btn-secondary` (cards) or `.btn-on-dark` (report) |
+| Assessment next steps | after the report: `section[data-surface="soft"]` with `看所有顧問`, `重新作答` |

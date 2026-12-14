@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
 ---
 <BaseLayout title="找不到頁面" pageKind="other">
-  <h1>找不到這個頁面</h1>
-  <p class="muted">網址可能已經更改，或這篇內容尚未公開。</p>
-  <div class="btn-row">
-    <a class="btn btn-primary" href="/consultants">看顧問團隊</a>
-    <a class="btn btn-secondary" href="/">回首頁</a>
-  </div>
+  <Section surface="canvas">
+    <h1>找不到這個頁面</h1>
+    <p class="muted">網址可能已經更改，或這篇內容尚未公開。</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/">回到首頁</a>
+      <a class="btn btn-secondary" href="/consultants">看顧問團隊</a>
+    </div>
+  </Section>
 </BaseLayout>

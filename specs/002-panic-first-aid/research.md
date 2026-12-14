@@ -112,3 +112,15 @@
 ---
 
 **Unresolved NEEDS CLARIFICATION**: 無。R4 的跨網域讀取需要在實作初期用 spike 驗證，並已準備好備案。
+
+## R12. 主題 token（來自 004-design-theme，FR-013）
+
+**Decision**：panic-kit 的 Shadow DOM 樣式（`widgets/panic-kit/src/views/styles.ts`）MUST 使用 `var(--token, 後備值)` 寫法，後備值取自 `HunterWeb 設計規範/tokens.css`，例如：
+
+- `var(--canvas, #faf9f5)`、`var(--surface-card, #efe9de)`、`var(--ink, #141413)`、`var(--body, #3d3d3a)`
+- `var(--coral-deep, #a9583e)`（主要按鈕、連結）、`var(--on-primary, #ffffff)`
+- `var(--font-display, "Noto Serif TC", Georgia, serif)`、`var(--font-sans, Inter, system-ui, sans-serif)`
+
+**Rationale**：CSS 自訂屬性會穿透 Shadow DOM，嵌在 HunterWebs 頁面時自動跟主題一致；嵌在沒有 tokens.css 的第三方頁面時使用後備值，版面仍正常。
+
+**注意**：對比限制沿用 004 research R11（例如 `surface-card` 底上的連結用 `ink`，不用 `coral-deep`）。驗收見 `specs/004-design-theme/quickstart.md` Q20（待 002 實作後啟用）。

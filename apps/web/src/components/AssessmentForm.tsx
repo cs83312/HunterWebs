@@ -1,5 +1,6 @@
 // Assessment questionnaire → report with 1–3 consultants (US2, FR-009..014, FR-016).
 // Answers are drafted on this device only; contact details are optional, need consent, and are never drafted.
+import type { ComponentChildren, VNode } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { getConsent, track } from '../lib/analytics';
 import { createDraftStore, type Answers } from '../lib/draft';
@@ -14,6 +15,8 @@ interface Props {
   regions: { code: string; name: string }[];
   consentVersion: string;
   consentText: string;
+  /** Page heading and intro from Astro, kept in the canvas section above the form or report. */
+  children?: ComponentChildren;
 }
 
 interface Recommendation {
@@ -72,7 +75,7 @@ function QuestionField({
     return (
       <div class="options-inline">
         {items.map((it) => (
-          <label class="option" key={it.value} style={it.child ? 'padding-left:4px' : 'font-weight:600'}>
+          <label class={`option ${it.child ? 'indent-xxs' : 'weight-medium'}`} key={it.value}>
             <input
               type="checkbox"
               name={id}
@@ -115,7 +118,7 @@ function QuestionField({
   } else if (q.type === 'years') {
     const opts = q.options as { min?: number; max?: number };
     body = (
-      <label class="field" style="max-width:220px">
+      <label class="field max-w-field">
         <span>年資（年）</span>
         <input
           type="number"
@@ -173,6 +176,29 @@ export default function AssessmentForm(props: Props) {
   useEffect(() => {
     if (result) reportRef.current?.focus();
   }, [result]);
+
+  // Page rhythm (004 contracts/page-rhythm.md): canvas (intro + form) → dark (report, once it exists).
+  const frame = (body: VNode | null, report?: VNode, next?: VNode) => (
+    <>
+      <section class="section" data-surface="canvas">
+        <div class="container">
+          {props.children}
+          {body}
+        </div>
+      </section>
+      {report && (
+        <section class="section" data-surface="dark" aria-label="評估結果">
+          <div class="container">{report}</div>
+        </section>
+      )}
+      {/* soft between the dark report and the dark footer keeps neighbouring surfaces different */}
+      {next && (
+        <section class="section" data-surface="soft" aria-labelledby="next-steps">
+          <div class="container">{next}</div>
+        </section>
+      )}
+    </>
+  );
 
   const update = (qid: string, v: unknown) => {
     if (!started.current) {
@@ -264,7 +290,8 @@ export default function AssessmentForm(props: Props) {
   };
 
   if (result) {
-    return (
+    return frame(
+      null,
       <div class="report" data-testid="report" ref={reportRef} tabIndex={-1} aria-live="polite">
         <section class="card">
           <h2>你的職涯定位</h2>
@@ -301,7 +328,7 @@ export default function AssessmentForm(props: Props) {
                   </ul>
                   <div class="booking">
                     <a
-                      class="btn btn-line"
+                      class="btn btn-line btn-on-dark"
                       href={r.booking.lineUrl}
                       target="_blank"
                       rel="noopener"
@@ -324,7 +351,7 @@ export default function AssessmentForm(props: Props) {
               <p>{result.fallback.reason}</p>
               <div class="booking">
                 <a
-                  class="btn btn-line"
+                  class="btn btn-line btn-on-dark"
                   href={result.fallback.booking.lineUrl}
                   target="_blank"
                   rel="noopener"
@@ -339,6 +366,9 @@ export default function AssessmentForm(props: Props) {
             </section>
           )
         )}
+      </div>,
+      <>
+        <h2 id="next-steps">下一步</h2>
         <div class="btn-row">
           <a class="btn btn-secondary" href="/consultants">
             看所有顧問
@@ -357,12 +387,12 @@ export default function AssessmentForm(props: Props) {
             重新作答
           </button>
         </div>
-      </div>
+      </>,
     );
   }
 
   if (resume) {
-    return (
+    return frame(
       <div class="card">
         <p>你上次有還沒送出的作答，要從上次的進度繼續嗎？</p>
         <div class="btn-row">
@@ -388,11 +418,11 @@ export default function AssessmentForm(props: Props) {
             重新開始
           </button>
         </div>
-      </div>
+      </div>,
     );
   }
 
-  return (
+  return frame(
     <form class="form-grid" onSubmit={submit} noValidate>
       <div>
         <p class="progress" data-testid="progress">
@@ -460,6 +490,6 @@ export default function AssessmentForm(props: Props) {
           {busy ? '產生報告中…' : '送出'}
         </button>
       </div>
-    </form>
+    </form>,
   );
 }

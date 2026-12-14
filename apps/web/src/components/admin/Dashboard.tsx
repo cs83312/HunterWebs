@@ -101,7 +101,7 @@ export default function Dashboard() {
   return (
     <div class="form-grid">
       <h1>流量與成效儀表板</h1>
-      <label class="field" style="max-width:240px">
+      <label class="field max-w-sm">
         期間
         <select value={String(days)} onChange={(e) => setDays(Number((e.target as HTMLSelectElement).value))}>
           {PERIODS.map((p) => (

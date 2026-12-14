@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const isCI = !!process.env.CI;
+// E2E_PORT: run against a fresh preview while `npm run dev` keeps 4321 (the dev toolbar would fail a11y checks).
+const port = Number(process.env.E2E_PORT ?? 4321);
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -11,7 +13,7 @@ export default defineConfig({
   // @slow specs (rebuilds, full-flow scans) only run in the CI nightly job.
   grepInvert: process.env.RUN_SLOW ? undefined : /@slow/,
   use: {
-    baseURL: 'http://localhost:4321',
+    baseURL: `http://localhost:${port}`,
     trace: 'retain-on-failure',
     locale: 'zh-TW',
     timezoneId: 'Asia/Taipei',
@@ -28,7 +30,8 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npm run build && npm run preview',
-    url: 'http://localhost:4321',
+    env: { PREVIEW_PORT: String(port) },
+    url: `http://localhost:${port}`,
     reuseExistingServer: !isCI,
     timeout: 180_000,
   },

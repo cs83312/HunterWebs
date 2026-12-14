@@ -1,0 +1,6 @@
+/* Self-hosted fonts (004 research R2, constitution II: no Google Fonts CDN). font-display: swap.
+   Noto Serif TC (display) is NOT imported here: integrations/serif-subset.mjs subsets it at build time to
+   the characters used in serif text and inlines the @font-face rules (T057). `astro dev` loads the full
+   fontsource stylesheet instead. */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
