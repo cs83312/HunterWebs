@@ -5,8 +5,7 @@
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "hunterwebs-web",
   "compatibility_date": "2026-09-01",
-  "compatibility_flags": ["nodejs_compat"],
-  "vars": {
-    "PUBLIC_SUPABASE_URL": "https://YOUR-PROJECT.supabase.co"
-  }
+  "compatibility_flags": ["nodejs_compat"]
+  // No placeholder "vars" here: the Astro adapter copies them into process.env at build time, overriding the
+  // real values (e.g. GitHub secrets). Before deploying the Worker, set PUBLIC_SUPABASE_URL to the real URL.
 }
